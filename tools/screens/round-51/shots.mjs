@@ -1,0 +1,52 @@
+import {spawn} from 'node:child_process'; import fs from 'node:fs';
+const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const OUT=process.argv[2]; if(!OUT||!process.argv[3]){console.error('usage: node shots.mjs <outdir> <chrome-profile-dir>');process.exit(1)} const PORT=9339; const BASE='http://localhost:8793/index.html';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const chrome=spawn(CHROME,['--headless=new','--disable-gpu','--hide-scrollbars','--no-first-run',`--remote-debugging-port=${PORT}`,`--user-data-dir=${process.argv[3]}`,'--window-size=1920,1080','about:blank']);
+let targets; for(let i=0;i<40;i++){try{targets=await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();if(targets.find(t=>t.type==='page'))break}catch{} await sleep(250)}
+const ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+await new Promise(r=>ws.onopen=r);
+let id=0; const pend=new Map(); const events=[]; const errs=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id)}else if(m.method){events.push(m.method);if(m.method==='Runtime.exceptionThrown')errs.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception||{}).description)}};
+const send=(method,params={})=>new Promise(res=>{const i=++id;pend.set(i,m=>res(m.result||m.error));ws.send(JSON.stringify({id:i,method,params}))});
+await send('Page.enable');await send('Runtime.enable');
+const ev=async(js)=>{const r=await send('Runtime.evaluate',{expression:js,awaitPromise:true,returnByValue:true});return r.result?r.result.value:r};
+let k=0;
+const open=async(hash,w,h)=>{await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:'about:blank'}); await sleep(200); events.length=0;
+ await send('Page.navigate',{url:`${BASE}?nocache=${Date.now()}${k++}${hash}`});
+ for(let i=0;i<40&&!events.includes('Page.loadEventFired');i++)await sleep(100); await sleep(1200)};
+const full=async(file,w)=>{const H=await ev(`Math.ceil(Math.max(document.documentElement.scrollHeight,document.getElementById('main').scrollHeight))`);
+ await send('Emulation.setDeviceMetricsOverride',{width:w,height:Math.max(H,600),deviceScaleFactor:1,mobile:false}); await sleep(400);
+ const r=await send('Page.captureScreenshot',{format:'png'}); fs.writeFileSync(`${OUT}/${file}`,Buffer.from(r.data,'base64')); return H};
+const checks=`JSON.stringify({undef:/undefined|NaN|\\[object/.test(document.getElementById('main').innerText),nav:[...document.querySelectorAll('#nav a')].map(a=>a.textContent.trim()).slice(0,3),tab:[...document.querySelectorAll('#tabbar a')].map(a=>a.textContent.trim()),h:document.querySelector('.eodh .sub')?.textContent,tag:document.querySelector('.eodh .tag')?.textContent,cols:[...document.querySelectorAll('.eodc .w')].map(w=>[getComputedStyle(w).getPropertyValue('--sc').trim(),[...w.querySelectorAll('h2')].map(h=>h.textContent.trim())]),overflowX:document.documentElement.scrollWidth>innerWidth})`;
+// round 51: start clean, write the morning note, then shoot the End of day page at 1920 and 1440
+await open('#/home',1920,1080); await ev(`Object.keys(localStorage).filter(k=>k.startsWith('ws.eod.')).forEach(k=>localStorage.removeItem(k));1`);
+await open('#/endofday',1920,1080);
+console.log('home btn before close', await ev(`1`));
+await ev(`(()=>{document.getElementById('eodnote').value='Compressor tripped again about 4, reset it. Skip is full, collection Thursday.\\nMs Grant may ring about the Qashqai, it is paid for, keys on hook 4.';eodSave(true);go();return 1})()`); await sleep(300);
+console.log('1920',await ev(checks)); console.log('h',await full('endofday-1920.png',1920));
+await open('#/endofday',1440,900); console.log('1440',await ev(checks)); console.log('h',await full('endofday-1440.png',1440));
+// Home before and after Close the day
+await open('#/home',1920,1080); console.log('home before',await ev(`JSON.stringify({btn:document.querySelector('.hvsrow .eodgo')?.textContent,note:document.querySelector('.eodln')?.innerText,undef:/undefined/.test(document.getElementById('main').innerText)})`));
+await open('#/endofday',1920,1080); await ev(`(eodClose(),1)`); await sleep(300);
+console.log('toast',await ev(`document.querySelector('.toast')?.textContent||''`), 'btn', await ev(`document.querySelector('.eodh .btn.pri').textContent`));
+await open('#/home',1920,1080); console.log('home after',await ev(`JSON.stringify({closed:document.querySelector('.hvsrow .eodst')?.textContent,note:document.querySelector('.eodln b')?.textContent,undef:/undefined/.test(document.getElementById('main').innerText),fit:document.querySelector('.hv').scrollHeight<=document.getElementById('main').clientHeight+2})`));
+await full('home-closed-1920.png',1920);
+await ev(`(eodDismiss(),1)`); await sleep(200); console.log('after dismiss note shown:',await ev(`!!document.querySelector('.eodln')`));
+await ev(`(eodSet(NTD,{dismissed:false}),1)`);
+// Print for the desk: #/doc/endofday/<date>, one A4 page
+await open('#/doc/endofday/2026-11-11',1300,1200);
+const info=await ev(`(()=>{const ps=[...document.querySelectorAll('.paper.sheet')];const r0=ps[0].getBoundingClientRect();const top=r0.top+scrollY;const last=ps[ps.length-1].getBoundingClientRect();return JSON.stringify({pages:ps.length,x:Math.floor(r0.left),y:Math.floor(top),w:Math.ceil(r0.width),h:Math.ceil(last.bottom+scrollY-top),heights:ps.map(p=>Math.round(p.scrollHeight)),notesH:document.querySelector('.sheet.eod .notes').offsetHeight,undef:/undefined|NaN/.test(document.getElementById('main').innerText),back:[...document.querySelectorAll('.hc-noprint a.btn')].map(a=>a.textContent.trim())})})()`);
+await ev(`(()=>{const st=document.createElement('style');st.textContent='.tabbar,.fab{display:none!important}';document.head.appendChild(st);return 1})()`);
+console.log('sheet',info); const I=JSON.parse(info);
+console.log('cols',await ev(`JSON.stringify([...document.querySelectorAll('.paper.sheet.eod table')].map(t=>{const r=t.getBoundingClientRect();const row=t.querySelector('thead tr');return {w:Math.round(r.width),lefts:[...row.children].map(c=>Math.round(c.getBoundingClientRect().left-r.left))}}))`));
+console.log('checks',await ev(`JSON.stringify({boxes:document.querySelectorAll('.sheet.eod .bx').length,ticked:document.querySelectorAll('.sheet.eod .bx.on').length,overflow:[...document.querySelectorAll('.sheet.eod td')].filter(td=>!td.classList.contains('rgc')&&td.scrollWidth>td.clientWidth+1).map(td=>td.textContent.trim().slice(0,30)),fixed:[...document.querySelectorAll('.sheet.eod table')].every(t=>getComputedStyle(t).tableLayout==='fixed'),note:document.querySelector('.sheet.eod .notes').textContent.slice(0,40)})`));
+await send('Emulation.setDeviceMetricsOverride',{width:1300,height:I.y+I.h+40,deviceScaleFactor:1.5,mobile:false}); await sleep(400);
+const r=await send('Page.captureScreenshot',{format:'png',clip:{x:I.x,y:I.y,width:I.w,height:I.h,scale:1}});
+fs.writeFileSync(`${OUT}/endofday-sheet.png`,Buffer.from(r.data,'base64'));
+const pdf=await send('Page.printToPDF',{paperWidth:8.27,paperHeight:11.69,preferCSSPageSize:true,printBackground:true});
+const buf=Buffer.from(pdf.data,'base64'); fs.writeFileSync(`${OUT}/endofday-sheet.pdf`,buf);
+console.log('pdf pages',(buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length);
+await ev(`Object.keys(localStorage).filter(k=>k.startsWith('ws.eod.')).forEach(k=>localStorage.removeItem(k));1`);
+console.log('JS exceptions:',errs.length,errs.slice(0,5));ws.close(); chrome.kill();
