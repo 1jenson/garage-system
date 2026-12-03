@@ -1225,91 +1225,89 @@ body.pub .side,body.pub .tabbar,body.pub .demo{display:none}body.pub .app{grid-t
 .eodc .foot{display:flex;gap:10px;margin-top:12px;align-items:center}
 .eodc .foot .rem{font-size:12.5px;color:#8A8F98}
 @media (max-width:1100px){.eodc{grid-template-columns:1fr}}
-/* round 53: Quotes page as A lanes (Requested / Sent / History, one search, month bar), sized between drafts A and B. Status trio only; plates use the house sizes */
+/* round 53: Quotes page as A lanes (Requested / Sent / History, one search, month bar). Round 54: back to the house scale (13px body, 15px card titles, .plate.sm, house buttons and pills). Status trio only */
 .main:has(>.ql){max-width:none;padding-left:24px;padding-right:24px}
-.ql{display:flex;flex-direction:column;gap:14px}
+.ql{display:flex;flex-direction:column;gap:12px}
 .qlh{display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap;margin:0}
 .qlh .qlt{display:flex;align-items:baseline;gap:14px;margin-right:auto;min-width:0}
 .qlh .title{margin:0;font-size:30px}
 .qlh .title::after{display:none}
-.qlh .sub{color:var(--muted);font-size:15px;white-space:nowrap}
-.qseg{display:inline-flex;gap:2px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
-.qseg button{padding:8px 15px;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.qlh .sub{color:var(--muted);font-size:14px;white-space:nowrap}
+.qseg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--surface);border:1px solid var(--line)}
+.qseg button{padding:7px 12px;border-radius:8px;font-weight:700;font-size:13px;color:var(--muted)}
 .qseg button:hover{color:var(--fg)}
 .qseg button.on{background:var(--tile-hover);color:var(--fg)}
-.qbar{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
-.qsb{position:relative;flex:1 1 440px;max-width:560px;display:flex;align-items:center;margin:0}
-.qsb>svg{position:absolute;left:14px;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
-.qsb input{width:100%;box-sizing:border-box;padding:13px 42px 13px 42px;border-radius:12px;background:var(--bg);border:1px solid var(--line-strong);color:var(--fg);font:inherit;font-size:15.5px}
+.qbar{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.qsb{position:relative;flex:1 1 400px;max-width:520px;display:flex;align-items:center;margin:0}
+.qsb>svg{position:absolute;left:12px;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.qsb input{width:100%;box-sizing:border-box;padding:10px 38px 10px 38px;border-radius:12px;background:var(--bg);border:1px solid var(--line-strong);color:var(--fg);font:inherit;font-size:15px}
 .qsb input::placeholder{color:var(--muted)}
 .qsb input:focus{outline:2px solid var(--brand);outline-offset:1px}
-.qsb .clr{position:absolute;right:7px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.qsb .clr{position:absolute;right:6px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
 .qsb .clr:hover{background:var(--tile);color:var(--fg)}
-.qsb .clr svg{width:16px;height:16px}
+.qsb .clr svg{width:15px;height:15px}
 .qsb input:placeholder-shown~.clr{display:none}
-.qrec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.qrec .chip{font-family:var(--font-mono);font-weight:600;font-size:13.5px;padding:5px 10px;border-radius:8px;background:var(--tile);border:1px solid var(--line);color:var(--fg)}
+.qrec{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qrec .chip{font-family:var(--font-mono);font-weight:600;font-size:12.5px;padding:4px 8px;border-radius:8px;background:var(--tile);border:1px solid var(--line);color:var(--fg)}
 .qrec .chip:hover,.qrec .pz:hover{border-color:var(--line-strong);filter:brightness(1.08)}
 .qrec .pz{display:inline-flex;border-radius:6px}
-.qmon{margin-left:auto;flex:0 1 400px;min-width:280px}
-.qmon .lb{font-weight:700;font-size:14px;margin-bottom:7px}
+.qmon{margin-left:auto;flex:0 1 380px;min-width:260px}
+.qmon .lb{font-weight:700;font-size:13px;margin-bottom:6px}
 .qmon .lb span{color:var(--muted);font-weight:500}
-.qmon .bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--tile);gap:2px}
+.qmon .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--tile);gap:2px}
 .qmon .bar i{display:block;height:100%;background:var(--sc)}
-.qmon .lg{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:13.5px}
+.qmon .lg{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:12.5px}
 .qmon .lg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .qmon .lg span::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--sc)}
 .qmon .lg span.nb::before{display:none}
-.qlanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);gap:14px;align-items:stretch}
-.qlane{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:calc(100vh - 300px);box-sizing:border-box}
-.qlane h2{margin:0 0 2px;display:flex;align-items:baseline;gap:10px;font-family:var(--font-title);font-weight:800;font-size:19px;line-height:1.2}
+.qlanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);gap:12px;align-items:stretch}
+.qlane{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:calc(100vh - 300px);box-sizing:border-box}
+.qlane h2{margin:0 0 2px;display:flex;align-items:baseline;gap:10px;font-family:var(--font-title);font-weight:800;font-size:17px;line-height:1.2}
 .qlane h2 .n{color:var(--wait)}
-.qlane h2 .r{margin-left:auto;font-family:var(--font-display);font-weight:500;font-size:14px;color:var(--muted);text-align:right}
-.qcard{background:var(--sunk);border:1px solid var(--line);border-left:4px solid var(--sc);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;min-width:0}
-.qcard .t1{display:flex;align-items:center;gap:10px;min-width:0}
-.qcard .t1 .nm{font-size:16px;font-weight:700;min-width:0;line-height:1.25;color:var(--fg)}
+.qlane h2 .r{margin-left:auto;font-family:var(--font-display);font-weight:500;font-size:13px;color:var(--muted);text-align:right}
+.qcard{background:var(--sunk);border:1px solid var(--line);border-left:4px solid var(--sc);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.qcard .t1{display:flex;align-items:center;gap:8px;min-width:0}
+.qcard .t1 .nm{font-size:15px;font-weight:700;min-width:0;line-height:1.25;color:var(--fg)}
 .qcard .t1 a.nm:hover{text-decoration:underline}
 .qcard .t1 .nm .mono{font-weight:600}
-.qcard .t1 .pr{margin-left:auto;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qcard .t1 .pr{margin-left:auto;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qcard .t1 .pill{margin-left:auto;flex:none;white-space:nowrap}
-.qcard .t2{font-size:14px;color:var(--muted);line-height:1.45}
+.qcard .t2{font-size:13px;color:var(--muted);line-height:1.4}
 .qcard .t2 b{color:var(--fg);font-weight:600}
 .qcard .t2 .late{color:var(--bad);font-weight:700}
-.qcard .bt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.qcard .bt .lbl{font-size:13.5px;color:var(--muted);margin-right:2px}
-.ql .btn.sm{padding:8px 14px;font-size:14px;border-radius:10px}
-.ql .btn.sm svg{width:15px;height:15px}
+.qcard .bt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qcard .bt .lbl{font-size:13px;color:var(--muted);margin-right:2px}
+.ql .btn.sm svg{width:14px;height:14px}
 .ql .btn.wt{color:var(--wait);border-color:color-mix(in srgb,var(--wait) 45%,var(--line))}
-.ql .pill{font-size:13.5px;padding:4px 11px}
 .qpz{display:inline-flex;flex:none;border-radius:6px;cursor:pointer}
 .qpz:hover{filter:brightness(1.08)}
 .qpz:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.qlane .foot{font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
-.qlane .none{font-size:14.5px;color:var(--muted);padding:6px 0}
-.qhf{display:flex;gap:3px;flex-wrap:wrap;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line);align-self:flex-start;position:relative}
-.qhf button{padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.qlane .foot{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.qlane .none{font-size:13px;color:var(--muted);padding:6px 0}
+.qhf{display:flex;gap:2px;flex-wrap:wrap;padding:3px;border-radius:11px;background:var(--bg);border:1px solid var(--line);align-self:flex-start;position:relative}
+.qhf button{padding:6px 11px;border-radius:8px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}
 .qhf button:hover{color:var(--fg)}
 .qhf button.on{background:var(--tile-hover);color:var(--fg)}
 .qhf .more{display:none}
 .qhf .pop{position:absolute;top:calc(100% + 6px);right:0;z-index:5;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .qhf .pop button{text-align:left}
 @media (max-width:1700px){.qhf .x{display:none}.qhf .more{display:inline-block}}
-.qhg{font-size:13px;font-weight:700;color:var(--muted);margin:8px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.qhg{font-size:12.5px;font-weight:700;color:var(--muted);margin:6px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .qhg .plate{cursor:pointer}
-.qhr{display:grid;grid-template-columns:48px 64px auto minmax(0,1fr) auto 62px;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--fg);min-width:0}
+.qhr{display:grid;grid-template-columns:42px 54px auto minmax(0,1fr) auto 54px;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--fg);min-width:0}
 .qhr:hover{background:rgba(255,255,255,.025)}
-.qhr .dt{font-size:14px;color:var(--muted);white-space:nowrap}
-.qhr .id{font-family:var(--font-mono);font-weight:600;font-size:14px;color:var(--muted)}
+.qhr .dt{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.qhr .id{font-family:var(--font-mono);font-weight:600;font-size:12.5px;color:var(--muted)}
 .qhr .jb{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.qhr .jb small{font-size:13.5px;color:var(--muted);font-weight:500}
+.qhr .jb small{font-size:12px;color:var(--muted);font-weight:500}
 .qhr .pr{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qhr .pill{white-space:nowrap}
-/* round 53 at 1440: lanes stay side by side; card titles drop under the plate, history rows go to two lines, search row stays on one line */
-@media (max-width:1700px){.qbar{column-gap:16px}.qsb{flex:1 1 300px;max-width:500px}.qsb input{font-size:14.5px;padding-right:36px}.qmon{flex:0 0 250px;min-width:0}
-.qlanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:12px}.qlane{padding:14px 14px 16px}
-.qcard{padding:12px 13px}.qcard .t1{flex-wrap:wrap;row-gap:6px}.qcard .t1 .nm{order:3;flex-basis:100%}.ql .btn.sm{padding:7px 12px}
-.qhr{grid-template-columns:44px auto minmax(0,1fr) auto 56px;grid-template-areas:"dt pl . out pr" "dt id jb jb jb";row-gap:4px}
-.qhr .dt{grid-area:dt;align-self:start;padding-top:3px}.qhr .id{grid-area:id}.qhr>.qpz{grid-area:pl}.qhr .jb{grid-area:jb}.qhr>.pill{grid-area:out}.qhr .pr{grid-area:pr}}
+/* round 53 at 1440 (round 54 house scale): lanes stay side by side; card titles drop under the plate, history rows go to two lines, search row stays on one line */
+@media (max-width:1700px){.qbar{column-gap:14px}.qsb{flex:1 1 280px;max-width:460px}.qsb input{font-size:14px;padding-right:34px}.qmon{flex:0 0 240px;min-width:0}
+.qlanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px}.qlane{padding:12px 12px 14px}
+.qcard{padding:10px 12px}.qcard .t1{flex-wrap:wrap;row-gap:5px}.qcard .t1 .nm{order:3;flex-basis:100%}
+.qhr{grid-template-columns:40px auto minmax(0,1fr) auto 52px;grid-template-areas:"dt pl . out pr" "dt id jb jb jb";row-gap:3px}
+.qhr .dt{grid-area:dt;align-self:start;padding-top:2px}.qhr .id{grid-area:id}.qhr>.qpz{grid-area:pl}.qhr .jb{grid-area:jb}.qhr>.pill{grid-area:out}.qhr .pr{grid-area:pr}}
 @media (max-width:1100px){.qlanes{grid-template-columns:1fr}.qlane{min-height:0}.qmon{margin-left:0}}
 /* Home: Close the day button, Closed by mark and the From last night note */
 .hvsrow>.eodgo,.hvsrow>.eodst{flex:none}
@@ -2196,7 +2194,7 @@ const qOut=q=>q.st==='accepted'?`<span class="pill g">Won${q.js?' · '+esc(q.js)
 const qIsReg=v=>/^([A-Z]{2}\d{2}|[A-Z]\d{1,3}) ?[A-Z]{3}$/i.test(String(v).trim());
 const qRecHTML=()=>`Recent:${qRecent.map(v=>`<button type="button" class="${qIsReg(v)?'pz':'chip'}" onclick="qFind(this.dataset.v)" data-v="${esc(v)}" title="Search ${esc(v)}">${qIsReg(v)?plate(esc(v.toUpperCase()),'sm'):esc(v)}</button>`).join('')}`;
 const qReqCard=r=>{const c=cust(r.c),v=veh(r.reg),src=r.src==='phone'?`Rang in${r.by?' · '+esc(WHO[r.by]?.n||r.by):''}`:'Website';
- return `<div class="qcard" style="--sc:var(--ok)"><div class="t1">${qPlate(r.reg,'md')}<span class="nm">${esc(qWho1(r.c))}</span><span class="pill b">${src}</span></div>
+ return `<div class="qcard" style="--sc:var(--ok)"><div class="t1">${qPlate(r.reg,'sm')}<span class="nm">${esc(qWho1(r.c))}</span><span class="pill b">${src}</span></div>
  <div class="t2">${[v?esc(v.make):'',`<b>${esc(r.ask)}</b>${r.more?', '+esc(r.more):''}`,qWhen(r.at),r.ph?r.ph+' photos':''].filter(Boolean).join(' · ')}</div>
  <div class="bt">${qPass===r.id?`<span class="lbl">Pass to</span>${Object.keys(STAFF).filter(k=>k!==(r.who||'jen')).map(k=>`<button class="btn sm" onclick="qPassTo('${r.id}','${k}')">${esc(STAFF[k].n)}</button>`).join('')}<button class="btn sm ghost" onclick="qPassTo('${r.id}')">Cancel</button>`
   :`<a class="btn sm pri" href="#/quote/new?reg=${enc(r.reg)}">Start quote</a><button class="btn sm" onclick="qRing('${r.c}')">${I.phone}Ring</button>${r.fleet?`<button class="btn sm" onclick="bookIn('${esc(r.reg)}')">Book in</button>`:`<button class="btn sm" onclick="qPassTo('${r.id}')">Pass to…</button>`}`}</div></div>`};
@@ -2207,7 +2205,7 @@ const qSentCard=q=>{const c=cust(q.c),a=qAge(q.d),opened=(q.hist||[]).some(h=>/o
  else if(!opened){st=`${qSentOn(q.d)} · <b>not opened yet</b>${q.rqOf?' · re-quote of '+esc(q.rqOf):''}`;bt=`<button class="btn sm" onclick="qResend('${q.id}')">${I.send}Resend</button>${ring}`}
  else if(a>=7){st=`${qSentOn(q.d)} · <span class="late">${a} days, no reply</span>`;bt=chase+ring+lost}
  else{st=`${qSentOn(q.d)} · opened, no reply yet`;bt=chase+ring+lost}
- return `<div class="qcard" style="--sc:var(--wait)"><div class="t1">${qPlate(q.r,'md')}<a class="nm" href="#/quote/${enc(q.id)}"><span class="mono">${esc(q.id)}</span> · ${esc(q.t||'Untitled')}</a><span class="pr">${qG0(qTot(q))}</span></div>
+ return `<div class="qcard" style="--sc:var(--wait)"><div class="t1">${qPlate(q.r,'sm')}<a class="nm" href="#/quote/${enc(q.id)}"><span class="mono">${esc(q.id)}</span> · ${esc(q.t||'Untitled')}</a><span class="pr">${qG0(qTot(q))}</span></div>
  <div class="t2">${esc(qWho1(q.c))} · ${st}</div><div class="bt">${bt}</div></div>`};
 const qHistRow=q=>{const dd=qDD(q),a=qAge(dd),wk=qGrp(dd)==='This week';return `<a class="qhr" href="#/quote/${enc(q.id)}"><span class="dt">${wk?fmt(dd,{weekday:'short'}):fmtS(dd)}</span><span class="id">${esc(q.id)}</span>${qPlate(q.r,'sm')}<span class="jb">${esc(q.t||'Untitled')} <small>· ${esc(qWho1(q.c))}</small></span>${qOut(q)}<span class="pr">${qG0(qTot(q))}</span></a>`};
 const qGrp=d=>{const t=Date.parse(NTD),x=Date.parse(String(d).slice(0,10)),dow=(new Date(NTD+'T12:00').getDay()+6)%7,mon=t-dow*864e5;if(x>=mon)return 'This week';if(x>=mon-7*864e5)return 'Last week';const T=new Date(NTD),X=new Date(String(d).slice(0,10));if(X.getMonth()===T.getMonth()&&X.getFullYear()===T.getFullYear())return 'Earlier in '+fmt(NTD,{month:'long'});return X.getFullYear()===T.getFullYear()?fmt(X,{month:'long'}):fmt(X,{month:'long',year:'numeric'})};
