@@ -1225,6 +1225,92 @@ body.pub .side,body.pub .tabbar,body.pub .demo{display:none}body.pub .app{grid-t
 .eodc .foot{display:flex;gap:10px;margin-top:12px;align-items:center}
 .eodc .foot .rem{font-size:12.5px;color:#8A8F98}
 @media (max-width:1100px){.eodc{grid-template-columns:1fr}}
+/* round 53: Quotes page as A lanes (Requested / Sent / History, one search, month bar), sized between drafts A and B. Status trio only; plates use the house sizes */
+.main:has(>.ql){max-width:none;padding-left:24px;padding-right:24px}
+.ql{display:flex;flex-direction:column;gap:14px}
+.qlh{display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap;margin:0}
+.qlh .qlt{display:flex;align-items:baseline;gap:14px;margin-right:auto;min-width:0}
+.qlh .title{margin:0;font-size:30px}
+.qlh .title::after{display:none}
+.qlh .sub{color:var(--muted);font-size:15px;white-space:nowrap}
+.qseg{display:inline-flex;gap:2px;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.qseg button{padding:8px 15px;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.qseg button:hover{color:var(--fg)}
+.qseg button.on{background:var(--tile-hover);color:var(--fg)}
+.qbar{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.qsb{position:relative;flex:1 1 440px;max-width:560px;display:flex;align-items:center;margin:0}
+.qsb>svg{position:absolute;left:14px;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none}
+.qsb input{width:100%;box-sizing:border-box;padding:13px 42px 13px 42px;border-radius:12px;background:var(--bg);border:1px solid var(--line-strong);color:var(--fg);font:inherit;font-size:15.5px}
+.qsb input::placeholder{color:var(--muted)}
+.qsb input:focus{outline:2px solid var(--brand);outline-offset:1px}
+.qsb .clr{position:absolute;right:7px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.qsb .clr:hover{background:var(--tile);color:var(--fg)}
+.qsb .clr svg{width:16px;height:16px}
+.qsb input:placeholder-shown~.clr{display:none}
+.qrec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.qrec .chip{font-family:var(--font-mono);font-weight:600;font-size:13.5px;padding:5px 10px;border-radius:8px;background:var(--tile);border:1px solid var(--line);color:var(--fg)}
+.qrec .chip:hover,.qrec .pz:hover{border-color:var(--line-strong);filter:brightness(1.08)}
+.qrec .pz{display:inline-flex;border-radius:6px}
+.qmon{margin-left:auto;flex:0 1 400px;min-width:280px}
+.qmon .lb{font-weight:700;font-size:14px;margin-bottom:7px}
+.qmon .lb span{color:var(--muted);font-weight:500}
+.qmon .bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--tile);gap:2px}
+.qmon .bar i{display:block;height:100%;background:var(--sc)}
+.qmon .lg{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:13.5px}
+.qmon .lg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.qmon .lg span::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--sc)}
+.qmon .lg span.nb::before{display:none}
+.qlanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr);gap:14px;align-items:stretch}
+.qlane{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:calc(100vh - 300px);box-sizing:border-box}
+.qlane h2{margin:0 0 2px;display:flex;align-items:baseline;gap:10px;font-family:var(--font-title);font-weight:800;font-size:19px;line-height:1.2}
+.qlane h2 .n{color:var(--wait)}
+.qlane h2 .r{margin-left:auto;font-family:var(--font-display);font-weight:500;font-size:14px;color:var(--muted);text-align:right}
+.qcard{background:var(--sunk);border:1px solid var(--line);border-left:4px solid var(--sc);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.qcard .t1{display:flex;align-items:center;gap:10px;min-width:0}
+.qcard .t1 .nm{font-size:16px;font-weight:700;min-width:0;line-height:1.25;color:var(--fg)}
+.qcard .t1 a.nm:hover{text-decoration:underline}
+.qcard .t1 .nm .mono{font-weight:600}
+.qcard .t1 .pr{margin-left:auto;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qcard .t1 .pill{margin-left:auto;flex:none;white-space:nowrap}
+.qcard .t2{font-size:14px;color:var(--muted);line-height:1.45}
+.qcard .t2 b{color:var(--fg);font-weight:600}
+.qcard .t2 .late{color:var(--bad);font-weight:700}
+.qcard .bt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qcard .bt .lbl{font-size:13.5px;color:var(--muted);margin-right:2px}
+.ql .btn.sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.ql .btn.sm svg{width:15px;height:15px}
+.ql .btn.wt{color:var(--wait);border-color:color-mix(in srgb,var(--wait) 45%,var(--line))}
+.ql .pill{font-size:13.5px;padding:4px 11px}
+.qpz{display:inline-flex;flex:none;border-radius:6px;cursor:pointer}
+.qpz:hover{filter:brightness(1.08)}
+.qpz:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.qlane .foot{font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
+.qlane .none{font-size:14.5px;color:var(--muted);padding:6px 0}
+.qhf{display:flex;gap:3px;flex-wrap:wrap;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line);align-self:flex-start;position:relative}
+.qhf button{padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.qhf button:hover{color:var(--fg)}
+.qhf button.on{background:var(--tile-hover);color:var(--fg)}
+.qhf .more{display:none}
+.qhf .pop{position:absolute;top:calc(100% + 6px);right:0;z-index:5;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.qhf .pop button{text-align:left}
+@media (max-width:1700px){.qhf .x{display:none}.qhf .more{display:inline-block}}
+.qhg{font-size:13px;font-weight:700;color:var(--muted);margin:8px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.qhg .plate{cursor:pointer}
+.qhr{display:grid;grid-template-columns:48px 64px auto minmax(0,1fr) auto 62px;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--fg);min-width:0}
+.qhr:hover{background:rgba(255,255,255,.025)}
+.qhr .dt{font-size:14px;color:var(--muted);white-space:nowrap}
+.qhr .id{font-family:var(--font-mono);font-weight:600;font-size:14px;color:var(--muted)}
+.qhr .jb{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.qhr .jb small{font-size:13.5px;color:var(--muted);font-weight:500}
+.qhr .pr{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qhr .pill{white-space:nowrap}
+/* round 53 at 1440: lanes stay side by side; card titles drop under the plate, history rows go to two lines, search row stays on one line */
+@media (max-width:1700px){.qbar{column-gap:16px}.qsb{flex:1 1 300px;max-width:500px}.qsb input{font-size:14.5px;padding-right:36px}.qmon{flex:0 0 250px;min-width:0}
+.qlanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:12px}.qlane{padding:14px 14px 16px}
+.qcard{padding:12px 13px}.qcard .t1{flex-wrap:wrap;row-gap:6px}.qcard .t1 .nm{order:3;flex-basis:100%}.ql .btn.sm{padding:7px 12px}
+.qhr{grid-template-columns:44px auto minmax(0,1fr) auto 56px;grid-template-areas:"dt pl . out pr" "dt id jb jb jb";row-gap:4px}
+.qhr .dt{grid-area:dt;align-self:start;padding-top:3px}.qhr .id{grid-area:id}.qhr>.qpz{grid-area:pl}.qhr .jb{grid-area:jb}.qhr>.pill{grid-area:out}.qhr .pr{grid-area:pr}}
+@media (max-width:1100px){.qlanes{grid-template-columns:1fr}.qlane{min-height:0}.qmon{margin-left:0}}
 /* Home: Close the day button, Closed by mark and the From last night note */
 .hvsrow>.eodgo,.hvsrow>.eodst{flex:none}
 .eodst{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--green) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));color:var(--ok);font-weight:700;white-space:nowrap}
@@ -1484,6 +1570,27 @@ QUOTES.push(
  {id:'Q-0227',c:'c5',r:'KM22 RNG',t:'Towbar and 13-pin electrics',st:'accepted',d:'2026-11-06',valid:'2026-12-06',note:'Detachable towbar, dedicated wiring so the trailer lights work with the sensors.',inote:'Needs a PO before we order the kit.',lines:[{k:'lab',d:'Fit towbar and dedicated electrics',q:3,p:62},{k:'prt',d:'Westfalia detachable towbar',q:1,p:318,ps:'order'},{k:'prt',d:'13-pin dedicated wiring kit',q:1,p:164,ps:'order'}],opts:[{d:'Bumper protector plate',q:1,p:38,on:false}],hist:[['6 Nov 11:20','Sent by email to dean@fowlerplant.co.uk'],['6 Nov 15:02','Opened by customer'],['7 Nov 09:15','Accepted · PO FP-2211 · booked 12 Nov'],['12 Nov 16:40','Work done · Karen']]},
  {id:'Q-0225',c:'c5',r:'GK17 DLY',t:'Four tyres',st:'declined',d:'2026-10-14',valid:'2026-11-13',note:'',inote:'Fleet tyre contract with Kent Tyre, they fit on site.',lines:[{k:'prt',d:'225/65 R16C Michelin Agilis x4',q:4,p:124,ps:'order'},{k:'lab',d:'Fit, balance and dispose',q:1,p:62}],opts:[],hist:[['14 Oct 09:40','Sent by email'],['16 Oct 08:15','Declined · tyres done under fleet contract']]}
 );
+/* round 53: Quotes lanes. New fields only (no renames): who = office person who owns it, dd = date it was decided, po, lost = why it was lost, rq = re-quoted as, rqOf = re-quote of, said/ringDay = when the customer said they'd ring */
+QUOTES.push(
+ {id:'Q-0226',c:'c2',r:'HN11 PWL',t:'Service and MOT',st:'sent',d:'2026-11-09',valid:'2026-12-09',note:'',inote:'Re-quote of Q-0228 at this year\'s prices.',rqOf:'Q-0228',who:'karen',lines:[{k:'job',d:'Full service',q:0,p:0},{k:'prt',d:'5W-30 oil, 4L',q:1,p:24,ps:'stock'},{k:'prt',d:'Oil filter',q:1,p:6.8,ps:'stock'},{k:'prt',d:'Air filter',q:1,p:11.6,ps:'order'},{k:'lab',d:'',q:1.5,p:68},{k:'mot',d:'MOT test',q:1,p:54.85}],opts:[],hist:[['9 Nov 15:10','Sent by text to 07700 900456']]},
+ {id:'Q-0224',c:'c5',r:'GL19 WRX',t:'Sliding door runner and lock',st:'sent',d:'2026-11-05',valid:'2026-12-05',note:'',inote:'Needs a PO.',who:'jen',said:"said he'd ring Thursday",ringDay:'Thu',lines:[{k:'lab',d:'Replace sliding door lower runner and lock',q:2.5,p:62},{k:'prt',d:'Lower runner and roller',q:1,p:148,ps:'order'},{k:'prt',d:'Sliding door lock',q:1,p:96,ps:'order'}],opts:[],hist:[['5 Nov 10:20','Sent by email to dean@fowlerplant.co.uk'],['5 Nov 11:02','Opened by customer'],['6 Nov 09:40','Dean rang · will ring Thursday with a PO']]},
+ {id:'Q-0223',c:'c7',r:'R456 TKJ',t:'Swivel housing seals',st:'sent',d:'2026-10-27',valid:'2026-11-26',note:'Both front swivels weeping, chrome balls pitted on the nearside.',inote:'',who:'adam',lines:[{k:'lab',d:'Replace both front swivel housing seals',q:4,p:68},{k:'prt',d:'Swivel seal kit x2',q:2,p:38,ps:'order'},{k:'prt',d:'Swivel grease',q:2,p:9.5,ps:'stock'}],opts:[{d:'Nearside chrome ball',q:1,p:118,on:false}],hist:[['27 Oct 12:30','Sent by text to 07700 900987'],['27 Oct 18:05','Opened by customer']]},
+ {id:'Q-0222',c:'c3',r:'GJ67 LMO',t:'Rear brake pads',st:'accepted',d:'2026-11-09',valid:'2026-12-09',dd:'2026-11-10',js:'JS-1180',who:'karen',note:'',inote:'',lines:[{k:'lab',d:'Supply and fit rear brake pads',q:0.8,p:68},{k:'prt',d:'Rear brake pads',q:1,p:41.5,ps:'order'}],opts:[],hist:[['9 Nov 11:40','Sent by text'],['10 Nov 08:20','Accepted · booked 12 Nov']]},
+ {id:'Q-0221',c:'c8',r:'MF22 ZRA',t:'Front wiper motor',st:'declined',d:'2026-11-03',valid:'2026-12-03',dd:'2026-11-09',lost:'too dear',who:'jen',note:'',inote:'',lines:[{k:'lab',d:'Replace front wiper motor',q:1.2,p:68},{k:'prt',d:'Wiper motor',q:1,p:164,ps:'order'}],opts:[],hist:[['3 Nov 14:00','Sent by WhatsApp'],['9 Nov 10:30','Declined · too dear']]},
+ {id:'Q-0220',c:'c5',r:'LF68 TYD',t:'Service and rear shoes',st:'accepted',d:'2026-11-06',valid:'2026-12-06',dd:'2026-11-09',po:'FP-2230',who:'jen',note:'',inote:'',lines:[{k:'job',d:'Full service',q:0,p:0},{k:'prt',d:'Service kit',q:1,p:58,ps:'order'},{k:'prt',d:'Rear brake shoes',q:1,p:46,ps:'order'},{k:'lab',d:'',q:2.4,p:62}],opts:[],hist:[['6 Nov 09:05','Sent by email'],['9 Nov 08:50','Accepted · PO FP-2230']]},
+ {id:'Q-0219',c:'c6',r:'DK14 HFW',t:'Rear shock absorbers',st:'accepted',d:'2026-10-20',valid:'2026-11-19',dd:'2026-10-22',js:'JS-1164',who:'adam',note:'',inote:'',lines:[{k:'lab',d:'Replace both rear shock absorbers',q:1.5,p:68},{k:'prt',d:'Rear shocks (pair)',q:1,p:132,ps:'order'}],opts:[],hist:[['20 Oct 16:00','Sent by text'],['22 Oct 09:10','Accepted']]},
+ {id:'Q-0218',c:'c1',r:'EA19 KLM',t:'Front pads and discs',st:'accepted',d:'2026-10-06',valid:'2026-11-05',dd:'2026-10-07',js:'JS-1158',who:'karen',note:'',inote:'',lines:[{k:'lab',d:'Supply and fit front pads and discs',q:1.2,p:68},{k:'prt',d:'Front discs and pads',q:1,p:96,ps:'order'}],opts:[],hist:[['6 Oct 10:00','Sent by text'],['7 Oct 08:45','Accepted']]},
+ {id:'Q-0217',c:'c4',r:'YD16 KPA',t:'Exhaust back box',st:'declined',d:'2026-10-02',valid:'2026-11-01',dd:'2026-10-09',lost:'went elsewhere',who:'jen',note:'',inote:'',lines:[{k:'lab',d:'Replace rear silencer',q:1,p:68},{k:'prt',d:'Rear silencer',q:1,p:112,ps:'order'}],opts:[],hist:[['2 Oct 15:20','Sent by text'],['9 Oct 11:00','Declined · went elsewhere']]}
+);
+Object.entries({'Q-0231':{who:'jen'},'Q-0232':{who:'karen'},'Q-0233':{who:'jen'},'Q-0230':{who:'adam',dd:'2026-11-05'},'Q-0229':{who:'jen',dd:'2026-10-30',lost:'main dealer'},'Q-0228':{who:'karen',dd:'2026-10-31',rq:'Q-0226'},'Q-0227':{who:'jen',dd:'2026-11-07',po:'FP-2211'},'Q-0225':{who:'adam',dd:'2026-10-16',lost:'fleet contract'}}).forEach(([id,f])=>{const q=QUOTES.find(x=>x.id===id);if(q)Object.keys(f).forEach(k=>{if(q[k]==null)q[k]=f[k]})});
+/* round 53: quote requests (website form and phone). Jenson's until someone presses Pass to… · demo only */
+const QREQ=[
+ {id:'R-044',c:'c3',reg:'GJ67 LMO',ask:'four tyres',more:'225/45 R17, wants a price by lunchtime',at:'2026-11-11T08:12',src:'phone',by:'karen',who:'karen'},
+ {id:'R-043',c:'c5',reg:'KX21 FPL',ask:'front pads and a service',more:'fleet, needs a PO',at:'2026-11-09T16:02',src:'web',who:'jen',fleet:true},
+ {id:'R-042',c:'c6',reg:'DK14 HFW',ask:'cambelt and water pump',more:'118,000 miles',at:'2026-11-09T08:40',src:'web',who:'jen'},
+ {id:'R-041',c:'c2',reg:'KN19 XRT',ask:'rear brakes grinding',more:'handbrake slack',at:'2026-11-08T20:14',ph:2,src:'web',who:'jen'}
+];
+const QOLD=107; // older quotes kept in the archive, back to Jan 2024 (demo count, not loaded in the mock)
 const crCo=c=>{const x=cx(c.id);return x.acct==='Account'?(x.inv||c.addr).split(',')[0].trim():''};           // company name for an Account customer
 const crLabel=c=>crCo(c)||c.name;                                                                              // what the business calls them
 const crRef=(id,sm)=>`<span class="crref ${sm?'sm':''}"><small>Ref</small>${cx(id).ref}${sm?'':`<button type="button" onclick="event.preventDefault();navigator.clipboard&&navigator.clipboard.writeText('${cx(id).ref}');toast('Ref ${cx(id).ref} copied')" title="Copy reference">${I.copy}</button>`}</span>`;
@@ -2070,14 +2177,86 @@ let jobF='all';
 S.jobs=()=>`<div class="head"><div><div class="eyebrow">Workshop</div><h1 class="title">Job sheets</h1></div></div>
  <div class="card a1paper"><div class="ic">${I.quote}</div><div><b>Job sheets stay on paper for now.</b><p class="muted">Print the diary for the day and attach parts paperwork to it. Mechanics' phones could update them later.</p>
  <div class="row" style="margin-top:14px"><a class="btn pri" href="#/diary">${I.cal}Diary</a><a class="btn" href="#/quotes">${I.pound}Quotes</a><button class="btn ghost" onclick="toast('Diary for today printed')">${I.dl}Print today's diary</button></div></div></div>`;
-S.quotes=()=>{const q=qQ.toLowerCase().replace(/\s/g,'');const list=QUOTES.filter(x=>qF==='all'||x.st===qF).filter(x=>!q||(x.id+x.t+x.r+cust(x.c).name).toLowerCase().replace(/\s/g,'').includes(q)).sort((a,b)=>b.id.localeCompare(a.id));
- const waiting=QUOTES.filter(x=>x.st==='sent');const month=QUOTES.filter(x=>x.d>='2026-11-01');const dec=QUOTES.filter(x=>x.st==='accepted'||x.st==='declined');const rate=dec.length?Math.round(100*dec.filter(x=>x.st==='accepted').length/dec.length):0;
- return `<div class="head"><div><div class="eyebrow">${waiting.length} waiting on customers · ${gbp(waiting.reduce((s,x)=>s+qTot(x),0))}</div><h1 class="title">Quotes</h1></div><div class="actions"><a class="btn" href="#/invoices">${I.inv}Invoices</a><a class="btn pri" href="#/quote/new">${I.plus}New quote</a></div></div>
- <div class="qst"><div class="stat"><b>${month.length}</b><span>Sent this month</span></div><div class="stat y"><b>${waiting.length}</b><span>Waiting · chase after 3 days</span></div><div class="stat"><b>${rate}%</b><span>Accepted (last 30 days)</span></div><div class="stat"><b>${gbp(QUOTES.filter(x=>x.st==='accepted'&&x.d>='2026-11-01').reduce((s,x)=>s+qTot(x),0))}</b><span>Won this month</span></div></div>
- <form class="search" onsubmit="event.preventDefault()">${I.search}<input placeholder="Quote number, name, reg or job" value="${qQ}" oninput="qQ=this.value;go();this.focus()"></form>
- <div class="tabs" style="margin-top:14px">${[['all','All'],['draft','Drafts'],['sent','Waiting'],['accepted','Accepted'],['declined','Declined'],['expired','Expired']].map(([k,l])=>`<button class="${qF===k?'on':''}" onclick="qF='${k}';go()">${l}</button>`).join('')}</div>
- <div class="card pad0 list">${list.map(x=>{const c=cust(x.c);const age=Math.round((TODAY-new Date(x.d))/864e5);return `<a class="it" href="#/quote/${x.id}">${plate(x.r,'sm')}<div class="t"><b>${x.t||'<span class=muted>Untitled</span>'} <span class="muted small mono">${x.id}</span> ${edBadge('quote',x.id)}</b><span>${c.name} · ${fmtS(x.d)}${x.st==='sent'&&age>=2?' · <span class="red">no reply for '+age+' days</span>':''}${x.js?' · '+x.js:''}${x.inv?' · became <b class="mono">'+x.inv+'</b>':x.st==='accepted'?' · <span class="muted">no invoice yet</span>':''}</span></div>${apPill(x)||`<span class="pill ${QST[x.st][1]}">${QST[x.st][0]}</span>`}<b class="mono" style="min-width:76px;text-align:right">${gbp(qTot(x))}</b>${x.st==='sent'?`<button class="btn sm ghost" onclick="event.preventDefault();toast('Chaser sent to ${c.name}')">Chase</button>`:''}</a>`}).join('')||'<div class="it muted">Nothing here.</div>'}</div>
- <div class="muted small" style="margin-top:12px">A quote is a price with no booking. When the customer says yes, book it in the diary and invoice it when the work is done; the quote stays here for the record.</div>`};
+/* round 53: Quotes page as A lanes. One search box filters all three lanes; a plate click filters the page to that car */
+let qWho='all',qH='all',qMore=false,qPass=null,qRecent=['GJ67 LMO','Q-0231','4471','Fowler'];
+const qG0=n=>'£'+Math.round(+n||0).toLocaleString('en-GB');
+const qNorm=s=>String(s==null?'':s).toLowerCase().replace(/[\s\-]/g,'');
+const qAge=d=>Math.round((Date.parse(NTD)-Date.parse(String(d).slice(0,10)))/864e5);
+const qDD=q=>q.dd||(q.st==='expired'?q.valid:q.d);
+const qIsOpen=q=>q.st==='sent'||q.st==='draft';
+const qMine=w=>qWho==='all'||(w||'jen')===qWho;
+const qHit=(fields,phones)=>{const n=qNorm(qQ);if(!n)return true;const dg=qQ.replace(/\D/g,'');return fields.some(f=>qNorm(f).includes(n))||(dg.length>=3&&phones.some(p=>String(p||'').replace(/\D/g,'').includes(dg)))};
+const qHitQ=q=>{const c=cust(q.c),x=q.c?cx(q.c):{};return qHit([q.id,q.r,c.name,q.c?crCo(c):'',x.ref,q.js,q.po,q.inv],[c.phone,x.mob,x.tel])};
+const qHitR=r=>{const c=cust(r.c),x=r.c?cx(r.c):{};return qHit([r.reg,c.name,r.c?crCo(c):'',x.ref,r.id],[c.phone,x.mob,x.tel])};
+const qPlate=(r,cls)=>r?`<span class="qpz" role="button" tabindex="0" title="Every quote for ${esc(r)}" onclick="qCar(event,'${esc(r)}')" onkeydown="if(event.key==='Enter')qCar(event,'${esc(r)}')">${plate(esc(r),cls)}</span>`:'';
+const qWhen=s=>{const a=qAge(s),tm=String(s).slice(11,16);return a===0?'today '+tm:a===1?'yesterday '+tm:a<7?fmt(s.slice(0,10),{weekday:'short'})+' '+tm:fmtS(s.slice(0,10))};
+const qSentOn=d=>{const a=qAge(d);return a<=0?'sent today':a===1?'sent yesterday':a<7?'sent '+fmt(d,{weekday:'short'}):'sent '+fmtS(d)};
+const qWho1=c=>{const k=cust(c);return c?crLabel(k):'Cash sale'};
+const qOut=q=>q.st==='accepted'?`<span class="pill g">Won${q.js?' · '+esc(q.js):q.po?' · PO '+esc(q.po):''}</span>`:q.st==='declined'?`<span class="pill r">Lost${q.lost?' · '+esc(q.lost):''}</span>`:q.st==='expired'?`<span class="pill">Ran out${q.rq?' · re-quoted':''}</span>`:q.st==='sent'?`<span class="pill o">Still out</span>`:`<span class="pill">Not sent</span>`;
+const qIsReg=v=>/^([A-Z]{2}\d{2}|[A-Z]\d{1,3}) ?[A-Z]{3}$/i.test(String(v).trim());
+const qRecHTML=()=>`Recent:${qRecent.map(v=>`<button type="button" class="${qIsReg(v)?'pz':'chip'}" onclick="qFind(this.dataset.v)" data-v="${esc(v)}" title="Search ${esc(v)}">${qIsReg(v)?plate(esc(v.toUpperCase()),'sm'):esc(v)}</button>`).join('')}`;
+const qReqCard=r=>{const c=cust(r.c),v=veh(r.reg),src=r.src==='phone'?`Rang in${r.by?' · '+esc(WHO[r.by]?.n||r.by):''}`:'Website';
+ return `<div class="qcard" style="--sc:var(--ok)"><div class="t1">${qPlate(r.reg,'md')}<span class="nm">${esc(qWho1(r.c))}</span><span class="pill b">${src}</span></div>
+ <div class="t2">${[v?esc(v.make):'',`<b>${esc(r.ask)}</b>${r.more?', '+esc(r.more):''}`,qWhen(r.at),r.ph?r.ph+' photos':''].filter(Boolean).join(' · ')}</div>
+ <div class="bt">${qPass===r.id?`<span class="lbl">Pass to</span>${Object.keys(STAFF).filter(k=>k!==(r.who||'jen')).map(k=>`<button class="btn sm" onclick="qPassTo('${r.id}','${k}')">${esc(STAFF[k].n)}</button>`).join('')}<button class="btn sm ghost" onclick="qPassTo('${r.id}')">Cancel</button>`
+  :`<a class="btn sm pri" href="#/quote/new?reg=${enc(r.reg)}">Start quote</a><button class="btn sm" onclick="qRing('${r.c}')">${I.phone}Ring</button>${r.fleet?`<button class="btn sm" onclick="bookIn('${esc(r.reg)}')">Book in</button>`:`<button class="btn sm" onclick="qPassTo('${r.id}')">Pass to…</button>`}`}</div></div>`};
+const qSentCard=q=>{const c=cust(q.c),a=qAge(q.d),opened=(q.hist||[]).some(h=>/opened/i.test(h[1]));let st,bt;const ring=`<button class="btn sm" onclick="qRing('${q.c}')">${I.phone}Ring</button>`,lost=`<button class="btn sm" onclick="qLost('${q.id}')">Mark lost</button>`,chase=`<button class="btn sm wt" onclick="qChase('${q.id}')">Chase</button>`;
+ if(q.st==='draft'){st=`<b>ready, not sent</b>${q.inote?' · '+esc(q.inote.replace(/\.$/,'').toLowerCase()):''}`;bt=`<button class="btn sm pri" onclick="apOpen('${q.id}')">${I.send}Send</button>${ring}`}
+ else if(q.appr&&q.appr.st==='question'){st=`<b>has a question</b> · “${esc(q.appr.q)}”`;bt=`<a class="btn sm wt" href="#/quote/${enc(q.id)}">Answer</a>${ring}${lost}`}
+ else if(q.ringDay){st=`${qSentOn(q.d)} · <b>${esc(q.said||'said they\'d ring')}</b>`;bt=`<button class="btn sm" onclick="qRingOn('${q.id}')">${I.phone}Ring ${esc(q.ringDay)}</button>${lost}`}
+ else if(!opened){st=`${qSentOn(q.d)} · <b>not opened yet</b>${q.rqOf?' · re-quote of '+esc(q.rqOf):''}`;bt=`<button class="btn sm" onclick="qResend('${q.id}')">${I.send}Resend</button>${ring}`}
+ else if(a>=7){st=`${qSentOn(q.d)} · <span class="late">${a} days, no reply</span>`;bt=chase+ring+lost}
+ else{st=`${qSentOn(q.d)} · opened, no reply yet`;bt=chase+ring+lost}
+ return `<div class="qcard" style="--sc:var(--wait)"><div class="t1">${qPlate(q.r,'md')}<a class="nm" href="#/quote/${enc(q.id)}"><span class="mono">${esc(q.id)}</span> · ${esc(q.t||'Untitled')}</a><span class="pr">${qG0(qTot(q))}</span></div>
+ <div class="t2">${esc(qWho1(q.c))} · ${st}</div><div class="bt">${bt}</div></div>`};
+const qHistRow=q=>{const dd=qDD(q),a=qAge(dd),wk=qGrp(dd)==='This week';return `<a class="qhr" href="#/quote/${enc(q.id)}"><span class="dt">${wk?fmt(dd,{weekday:'short'}):fmtS(dd)}</span><span class="id">${esc(q.id)}</span>${qPlate(q.r,'sm')}<span class="jb">${esc(q.t||'Untitled')} <small>· ${esc(qWho1(q.c))}</small></span>${qOut(q)}<span class="pr">${qG0(qTot(q))}</span></a>`};
+const qGrp=d=>{const t=Date.parse(NTD),x=Date.parse(String(d).slice(0,10)),dow=(new Date(NTD+'T12:00').getDay()+6)%7,mon=t-dow*864e5;if(x>=mon)return 'This week';if(x>=mon-7*864e5)return 'Last week';const T=new Date(NTD),X=new Date(String(d).slice(0,10));if(X.getMonth()===T.getMonth()&&X.getFullYear()===T.getFullYear())return 'Earlier in '+fmt(NTD,{month:'long'});return X.getFullYear()===T.getFullYear()?fmt(X,{month:'long'}):fmt(X,{month:'long',year:'numeric'})};
+const qLanes=()=>{const req=QREQ.filter(r=>qMine(r.who)&&qHitR(r));
+ const sent=QUOTES.filter(q=>qIsOpen(q)&&qMine(q.who)&&qHitQ(q)).sort((a,b)=>(a.st==='draft')-(b.st==='draft')||a.d.localeCompare(b.d));
+ const allSent=QUOTES.filter(q=>q.st==='sent'&&qMine(q.who));
+ const searching=!!qNorm(qQ);
+ let hist=QUOTES.filter(q=>(searching||!qIsOpen(q))&&qMine(q.who)&&qHitQ(q));
+ if(qH==='won')hist=hist.filter(q=>q.st==='accepted');else if(qH==='lost')hist=hist.filter(q=>q.st==='declined');else if(qH==='ranout')hist=hist.filter(q=>q.st==='expired');
+ hist.sort((a,b)=>qDD(b).localeCompare(qDD(a))||b.id.localeCompare(a.id));
+ const groups=[];const add=(k,head,q)=>{let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,head,list:[]});g.list.push(q)};
+ hist.forEach(q=>qH==='car'?add(q.r,`${qPlate(q.r,'sm')}<span>${esc(veh(q.r)?.make||'')}</span>`,q):qH==='cust'?add(q.c,esc(qWho1(q.c)),q):add(qGrp(qDD(q)),qGrp(qDD(q)),q));
+ const nHist=QUOTES.filter(q=>!qIsOpen(q)).length+QOLD;
+ const hf=[['all','All'],['won','Won'],['lost','Lost'],['ranout','Ran out']],hx=[['car','By car'],['cust','By customer']];
+ return `<div class="qlanes" id="qlanes">
+ <section class="qlane" aria-labelledby="qlr"><h2 id="qlr"><span class="n">${req.length}</span>Requested<span class="r">website and phone</span></h2>
+  ${req.map(qReqCard).join('')||`<div class="none">${searching?'No requests match.':'No new requests.'}</div>`}
+  <div class="foot">New website requests land here and are Jenson's until someone presses Pass to…</div></section>
+ <section class="qlane" aria-labelledby="qls"><h2 id="qls"><span class="n">${sent.length}</span>Sent<span class="r">waiting on the customer · ${qG0(allSent.reduce((s,q)=>s+qTot(q),0))}</span></h2>
+  ${sent.map(qSentCard).join('')||`<div class="none">${searching?'No sent quotes match.':'Nothing waiting on a customer.'}</div>`}</section>
+ <section class="qlane" aria-labelledby="qlh"><h2 id="qlh">History<span class="r">${searching?`${hist.length} matching “${esc(qQ.trim())}”`:`${nHist} quotes · back to Jan 2024`}</span></h2>
+  <div class="qhf">${hf.map(([k,l])=>`<button class="${qH===k?'on':''}" onclick="qHF('${k}')">${l}</button>`).join('')}${hx.map(([k,l])=>`<button class="x ${qH===k?'on':''}" onclick="qHF('${k}')">${l}</button>`).join('')}<button class="more ${qH==='car'||qH==='cust'?'on':''}" onclick="qMore=!qMore;qRedraw()">${qH==='car'?'By car':qH==='cust'?'By customer':'More'} ▾</button>${qMore?`<div class="pop">${hx.map(([k,l])=>`<button class="${qH===k?'on':''}" onclick="qHF('${k}')">${l}</button>`).join('')}</div>`:''}</div>
+  <div>${groups.map(g=>`<div class="qhg">${g.head}</div>${g.list.map(qHistRow).join('')}`).join('')||`<div class="none">${searching?'No quotes match, new or old.':'Nothing here yet.'}</div>`}</div>
+  <div class="foot">Type in the box at the top and this list shows every quote that matches, new or old. Click a plate to see every quote for that car.</div></section>
+ </div>`};
+window.qRedraw=()=>{const el=document.getElementById('qlanes');if(el)el.outerHTML=qLanes();else go()};
+window.qSearch=v=>{qQ=v;qRedraw()};
+window.qRemember=v=>{v=String(v||'').trim();if(v.length<2)return;qRecent=[v,...qRecent.filter(x=>x.toLowerCase()!==v.toLowerCase())].slice(0,4);const el=document.getElementById('qrec');if(el)el.innerHTML=qRecHTML()};
+window.qFind=v=>{const i=document.getElementById('qsrch');if(i)i.value=v;qSearch(v);qRemember(v)};
+window.qCar=(e,reg)=>{e.preventDefault();e.stopPropagation();qFind(reg);scrollTo(0,0)};
+window.qHF=k=>{qH=k;qMore=false;qRedraw()};
+window.qPassTo=(id,k)=>{const r=QREQ.find(x=>x.id===id);if(!r)return;if(k){r.who=k;qPass=null;toast(`${cust(r.c).name}'s request passed to ${STAFF[k].n}`)}else qPass=qPass===id?null:id;qRedraw()};
+window.qRing=c=>{const k=cust(c);toast(`Ring ${k.name} on ${k.phone}`)};
+const qFindQ=id=>QUOTES.find(x=>x.id===id);
+window.qChase=id=>{const q=qFindQ(id);if(!q)return;q.hist.push([nowS(),'Chaser sent']);toast(`Chaser sent to ${cust(q.c).name}`)};
+window.qResend=id=>{const q=qFindQ(id);if(!q)return;q.hist.push([nowS(),'Sent again']);toast(`${q.id} sent again to ${cust(q.c).name}`)};
+window.qRingOn=id=>{const q=qFindQ(id);if(!q)return;toast(`Reminder set: ring ${cust(q.c).name} ${q.ringDay==='Thu'?'Thursday':q.ringDay} about ${q.id}`)};
+window.qLost=id=>{const q=qFindQ(id);if(!q)return;q.st='declined';q.lost=q.lost||'no reply';q.dd=NTD;q.hist.push([nowS(),'Marked lost · no reply']);toast(`${q.id} marked lost`);go()};
+S.quotes=()=>{const mo=QUOTES.filter(q=>q.st!=='draft'&&String(q.d).slice(0,7)===NTD.slice(0,7)&&qMine(q.who));const won=mo.filter(q=>q.st==='accepted').length,lost=mo.filter(q=>q.st==='declined'||q.st==='expired').length,out=mo.filter(q=>q.st==='sent');
+ return `<div class="ql">
+ <div class="head qlh"><div class="qlt"><h1 class="title">Quotes</h1><span class="sub">${fmt(NTD,{weekday:'short'})} ${fmt(NTD,{day:'numeric',month:'short'})}</span></div>
+  <div class="qseg" role="group" aria-label="Whose quotes">${[['all','Everyone'],...Object.entries(STAFF).sort((a,b)=>a[0]==='jen'?-1:b[0]==='jen'?1:0).map(([k,s])=>[k,s.n])].map(([k,l])=>`<button class="${qWho===k?'on':''}" onclick="qWho='${k}';go()">${esc(l)}</button>`).join('')}</div>
+  <a class="btn pri" href="#/quote/new">${I.plus}New quote</a></div>
+ <div class="qbar"><form class="qsb" onsubmit="event.preventDefault();qRemember(this.q.value)">${I.search}<input id="qsrch" name="q" autocomplete="off" placeholder="Type a reg, a quote number or a customer's reference number" value="${esc(qQ)}" oninput="qSearch(this.value)" onchange="qRemember(this.value)"><button type="button" class="clr" title="Clear" onclick="qFind('')">${I.x}</button></form>
+  <div class="qrec" id="qrec">${qRecHTML()}</div>
+  <div class="qmon"><div class="lb">${fmt(NTD,{month:'long'})} so far <span>· ${mo.length} quotes</span></div><div class="bar">${won?`<i style="--sc:var(--ok);flex:${won}"></i>`:''}${lost?`<i style="--sc:var(--bad);flex:${lost}"></i>`:''}${out.length?`<i style="--sc:var(--wait);flex:${out.length}"></i>`:''}${mo.length?'':`<i style="flex:1;background:transparent"></i>`}</div>
+  <div class="lg"><span style="--sc:var(--ok)">${won} won</span><span style="--sc:var(--bad)">${lost} lost</span><span style="--sc:var(--wait)">${out.length} still out · ${qG0(out.reduce((s,q)=>s+qTot(q),0))}</span></div></div></div>
+ ${qLanes()}
+ </div>`};
 S.inv=id=>S.quote(id);
 window.invFromQ=()=>{const q=S._q;if(!q)return;const x=q.c?cx(q.c):{terms:0};const n='INV-'+String(Math.max(...invoices.map(i=>+i.n.slice(4)))+1).padStart(4,'0');const due=new Date(Date.parse(TD)+(x.terms||0)*864e5).toISOString().slice(0,10);const v=veh(q.r);
  invoices.unshift({n,cust:q.c,reg:q.r,date:TD,due,title:q.t||'Invoice',status:'draft',total:money(qAll()).total,paid:0,miles:v?v.miles:0,lines:qAll().map(l=>({...l})),note:'',inote:q.inote||'',adv:[...(q.adv||[])]});
